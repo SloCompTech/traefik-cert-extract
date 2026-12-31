@@ -25,7 +25,7 @@ jobs:
       output: image
       push: ${{ github.event_name != 'pull_request' }}
       platforms: linux/amd64,linux/arm64
-      meta-images: name/app
+      meta-images: slocomptech/traefik-cert-extract
       meta-tags: |
         type=ref,event=branch
         type=ref,event=pr
