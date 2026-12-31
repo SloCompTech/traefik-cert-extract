@@ -1,10 +1,12 @@
 {
   "name": "traefik-cert-extract",
-  "version": "1.0.0",
+  "type": "module",
+  "version": "2.0.0",
   "description": "Traefik certificate extractor",
   "main": "main.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "tsc",
+    "start": "node dist/main.js"
   },
   "repository": {
     "type": "git",
@@ -13,7 +15,7 @@
   "keywords": [
     "docker",
     "traefik",
-    "acme.json",
+    "ACME",
     "certificate",
     "extract"
   ],
@@ -24,8 +26,17 @@
   },
   "homepage": "https://github.com/SloCompTech/traefik-cert-extract#readme",
   "dependencies": {
-    "dockerode": "^3.2.0",
-    "moment": "^2.25.3",
-    "yargs": "^15.3.1"
+    "dockerode": "^5.0.1",
+    "luxon": "^3.7.2",
+    "yargs": "^18.2.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/dockerode": "^4.0.2",
+    "@types/luxon": "^3.7.6",
+    "@types/node": "^26.6.12",
+    "@types/yargs": "^17.0.35",
+    "ts-node": "^10.9.2",
+    "typescript": "^7.1.2"
   }
 }

@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    // Transpiling
+    "module": "nodenext",
+    "target": "esnext",
+    "rootDir": "src",
+    "outDir": "dist",
+    "sourceMap": true,
+    "declaration": true,
+    "declarationMap": true,
+
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    
+    // Stricter Typechecking Options
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitReturns": true,
+    "noImplicitOverride": true,
+    "noUnusedLocals": true,
+
+    // Recommended Options
+    "noUncheckedSideEffectImports": true,
+    "moduleDetection": "force",
+    
+  },
+  "include": ["src/**/*.ts"]
+}

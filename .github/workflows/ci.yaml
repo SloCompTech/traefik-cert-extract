@@ -1,0 +1,43 @@
+#
+# @see https://docs.docker.com/build/ci/github-actions/build-workflow/
+# @see https://docs.docker.com/build/ci/github-actions/multi-platform/
+#
+name: ci
+
+on:
+  push:
+    branches:
+      - 'main'
+    tags:
+      - '*'
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: docker/github-builder/.github/workflows/build.yml@v1
+    permissions:
+      contents: read
+      id-token: write
+    with:
+      output: image
+      push: ${{ github.event_name != 'pull_request' }}
+      platforms: linux/amd64,linux/arm64
+      meta-images: name/app
+      meta-tags: |
+        type=ref,event=branch
+        type=ref,event=pr
+        type=semver,pattern={{version}}
+      build-args: |
+        BUILD_DATE=${{ github.event.head_commit.timestamp || github.event.repository.updated_at }}
+        VCS_REF=${{ github.sha }}
+        VCS_SRC=${{ github.server_url }}/${{ github.repository }}/commit/${{ github.sha }}
+        VERSION=${{ github.ref_type == 'tag' && github.ref_name || github.sha }}
+        TARGETPLATFORM
+    secrets:
+      registry-auths: |
+        - registry: docker.io
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
