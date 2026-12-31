@@ -23,12 +23,14 @@ jobs:
       id-token: write
     with:
       output: image
-      push: ${{ github.event_name != 'pull_request' }}
+      push: ${{ github.ref_type == 'tag' }}
       platforms: linux/amd64,linux/arm64
       meta-images: slocomptech/traefik-cert-extract
       meta-tags: |
         type=ref,event=branch
         type=ref,event=pr
+        type=ref,event=tag
+        type=raw,value=latest
         type=semver,pattern={{version}}
       build-args: |
         BUILD_DATE=${{ github.event.head_commit.timestamp || github.event.repository.updated_at }}
